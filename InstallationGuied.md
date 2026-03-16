@@ -28,19 +28,6 @@ DB_NAME=ProgectDb
 DB_USER=postgres
 DB_PASSWORD=your_password
 
-Create database tables:
-
-CREATE TABLE images (
-    id SERIAL PRIMARY KEY,
-    image_url TEXT UNIQUE NOT NULL,
-    description TEXT
-);
-
-CREATE TABLE texts (
-    id SERIAL PRIMARY KEY,
-    image_id INT UNIQUE REFERENCES images(id),
-    text_content TEXT
-);
 
 Run the server:
 
