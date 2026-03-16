@@ -35,9 +35,8 @@ class TextData(BaseModel):
     image_id: int
     text_content: str
 
-# -------------------------
-# 1️⃣ Add Image
-# -------------------------
+ #1 Add Image // implement later 
+
 @app.post("/image")
 def add_image(data: ImageData):
     conn = get_conn()
@@ -63,9 +62,8 @@ def add_image(data: ImageData):
         cur.close()
         conn.close()
 
-# -------------------------
-# 2️⃣ Add / Update Text (UPSERT)
-# -------------------------
+# 2️ Add / Update Text (UPSERT)
+
 @app.post("/text")
 def add_text(data: TextData):
     conn = get_conn()
@@ -89,9 +87,9 @@ def add_text(data: TextData):
         cur.close()
         conn.close()
 
-# -------------------------
-# 3️⃣ Get Text by Image ID
-# -------------------------
+
+# 3️ Get Text by Image ID
+
 @app.get("/text/{image_id}")
 def get_text(image_id: int):
     conn = get_conn()
@@ -106,9 +104,8 @@ def get_text(image_id: int):
         cur.close()
         conn.close()
 
-# -------------------------
-# 4️⃣ Get Image by ID
-# -------------------------
+# 4️ Get Image by ID
+
 @app.get("/image/{image_id}")
 def get_image(image_id: int):
     conn = get_conn()
@@ -123,9 +120,8 @@ def get_image(image_id: int):
         cur.close()
         conn.close()
 
-# -------------------------
-# 5️⃣ Get All Images
-# -------------------------
+# 5️ Get All Images
+
 @app.get("/images")
 def get_all_images():
     conn = get_conn()
@@ -137,9 +133,9 @@ def get_all_images():
         cur.close()
         conn.close()
 
-# -------------------------
-# 6️⃣ Get Image + Text Details
-# -------------------------
+# 6️ Get Image + Text Details
+
+
 @app.get("/pages")
 def get_all_pages():
     conn = get_conn()
@@ -160,9 +156,9 @@ def get_all_pages():
         cur.close()
         conn.close()
 
-# -------------------------
-# 7️⃣ Export Dataset
-# -------------------------
+
+#️ 7 Export Dataset
+
 @app.get("/export")
 def export_dataset():
     conn = get_conn()
